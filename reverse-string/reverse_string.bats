@@ -11,35 +11,35 @@ test_an_empty_string() { # @test
 }
 
 test_a_word() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh "robot"
     assert_success
     assert_output "tobor"
 }
 
 test_a_capitalized_word() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh "Ramen"
     assert_success
     assert_output "nemaR"
 }
 
 test_a_sentence_with_punctuation() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh "I'm hungry!"
     assert_success
     assert_output "!yrgnuh m'I"
 }
 
 test_a_palindrome() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh "racecar"
     assert_success
     assert_output "racecar"
 }
 
 test_an_even_sized_word() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh "drawer"
     assert_success
     assert_output "reward"
@@ -50,7 +50,7 @@ test_an_even_sized_word() { # @test
 # https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions
 
 test_avoid_globbing() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash reverse_string.sh " a *  b"
 
     assert_success
