@@ -35,7 +35,7 @@ main() {
         list+=("${items[$i]}")
       fi
     done
-    echo -n "${list[@]}"
+    echo -n "${list[*]}"
     exit 0
   fi
 }
