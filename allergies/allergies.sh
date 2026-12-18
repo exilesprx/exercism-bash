@@ -16,6 +16,7 @@ main() {
   )
 
   if [[ "$action" == "allergic_to" ]]; then
+    local key
     for key in "${!items[@]}"; do
       local value="${items[$key]}"
       local mask=$((1 << "$key"))
@@ -30,6 +31,7 @@ main() {
   elif [[ "$action" == "list" ]]; then
 
     local -a list
+    local key
     for key in "${!items[@]}"; do
       local value="${items[$key]}"
       local mask=$((1 << "$key"))
