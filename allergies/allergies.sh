@@ -1,24 +1,43 @@
 #!/usr/bin/env bash
 
-# The following comments should help you get started:
-# - Bash is flexible. You may use functions or write a "raw" script.
-#
-# - Complex code can be made easier to read by breaking it up
-#   into functions, however this is sometimes overkill in bash.
-#
-# - You can find links about good style and other resources
-#   for Bash in './README.md'. It came with this exercise.
-#
-#   Example:
-#   # other functions here
-#   # ...
-#   # ...
-#
-#   main () {
-#     # your main function code here
-#   }
-#
-#   # call main with all of the positional arguments
-#   main "$@"
-#
-# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***
+main() {
+  local allergies="$1"
+  local action="$2"
+  local allergen="$3"
+  local -a items=(
+    eggs
+    peanuts
+    shellfish
+    strawberries
+    tomatoes
+    chocolate
+    pollen
+    cats
+  )
+
+  if [[ "$action" == "allergic_to" ]]; then
+    for i in "${!items[@]}"; do
+
+      local value=$((1 << "$i"))
+      if [[ "$allergen" == "${items[$i]}" && $(("$value" & "$allergies")) == "$value" ]]; then
+        echo -n "true"
+        exit 0
+      fi
+    done
+    echo -n "false"
+    exit 0
+  elif [[ "$action" == "list" ]]; then
+
+    local -a list
+    for i in "${!items[@]}"; do
+      local value=$((1 << "$i"))
+      if [[ $(("$value" & "$allergies")) == "$value" ]]; then
+        list+=("${items[$i]}")
+      fi
+    done
+    echo -n "${list[@]}"
+    exit 0
+  fi
+}
+
+main "$@"
