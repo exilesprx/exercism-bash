@@ -16,10 +16,11 @@ main() {
   )
 
   if [[ "$action" == "allergic_to" ]]; then
-    for i in "${!items[@]}"; do
+    for key in "${!items[@]}"; do
+      local value="${items[$key]}"
+      local mask=$((1 << "$key"))
 
-      local value=$((1 << "$i"))
-      if [[ "$allergen" == "${items[$i]}" && $(("$value" & "$allergies")) == "$value" ]]; then
+      if [[ "$allergen" == "$value" && $(("$mask" & "$allergies")) == "$mask" ]]; then
         echo -n "true"
         exit 0
       fi
@@ -29,10 +30,12 @@ main() {
   elif [[ "$action" == "list" ]]; then
 
     local -a list
-    for i in "${!items[@]}"; do
-      local value=$((1 << "$i"))
-      if [[ $(("$value" & "$allergies")) == "$value" ]]; then
-        list+=("${items[$i]}")
+    for key in "${!items[@]}"; do
+      local value="${items[$key]}"
+      local mask=$((1 << "$key"))
+
+      if [[ $(("$mask" & "$allergies")) == "$mask" ]]; then
+        list+=("$value")
       fi
     done
     echo -n "${list[*]}"
